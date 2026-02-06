@@ -1,4 +1,3 @@
-version: '3'
 services:
     web:
         build: ./docker
@@ -15,19 +14,3 @@ services:
             - '81:8080'
         expose:
             - '81'
-    db:
-        image: mysql:8.0
-        platform: linux/arm64/v8
-        restart: always
-        environment:
-            MYSQL_DATABASE: 'vtc-db'
-            MYSQL_PASSWORD: 'root'
-            MYSQL_ROOT_PASSWORD: 'root'
-        ports:
-            - '3307:3306'
-        expose:
-            - '3307'
-        volumes:
-            - vtc-db:/var/lib/mysql
-volumes:
-    vtc-db:

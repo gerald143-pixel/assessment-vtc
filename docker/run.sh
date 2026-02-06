@@ -8,7 +8,7 @@ timestamp()
 
 runConsoleSymfonyCommand () {
     echo "$(timestamp):[run] php bin/console $1"
-    output=`php bin/console $1`
+    output=`COMPOSER_DISABLE_PLATFORM_CHECK=1 php bin/console $1`
     echo "$(timestamp):[run] Output command 'php bin/console $1' ${output}"
     exitcode=$?
     if [ "$exitcode" != "0" ];
@@ -25,6 +25,12 @@ else
     echo "$(timestamp):[run] Debug enabled"
     [ -f /etc/php7/conf.d/xdebug.off ] && mv /etc/php7/conf.d/xdebug.off /etc/php7/conf.d/xdebug.ini
 fi
+
+export COMPOSER_DISABLE_PLATFORM_CHECK=1
+
+# Run composer update to resolve dependency conflicts with PHP version requirements
+echo "$(timestamp):[run] Running composer update with platform check disabled"
+COMPOSER_DISABLE_PLATFORM_CHECK=1 composer update --optimize-autoloader
 
 runConsoleSymfonyCommand "cache:clear"
 

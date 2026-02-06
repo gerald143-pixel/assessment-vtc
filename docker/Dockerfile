@@ -4,6 +4,7 @@ RUN apk --no-cache add php82 php82-fpm php82-mysqli php82-json php82-openssl php
     php82-zlib php82-xml php82-phar php82-intl php82-dom php82-xmlreader php82-ctype php82-session \
     php82-mbstring php82-gd php82-iconv php82-simplexml php82-sodium php82-pdo php82-pdo_mysql php82-tokenizer \
     php82-fileinfo php82-zip imagemagick php82-pecl-imagick php82-pecl-xdebug php82-xmlwriter \
+    php82-sqlite3 php82-pdo_sqlite \
     nginx supervisor curl bash vim
 
 RUN ln -s /usr/bin/php82 /usr/bin/php

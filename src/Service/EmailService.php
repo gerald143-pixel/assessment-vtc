@@ -24,7 +24,7 @@ class EmailService
             $filesystem->mkdir($emailsDir);
         }
 
-        $confirmationUrl = "http://localhost:8081/api/auth/confirm/{$user->getConfirmationToken()}";
+        $confirmationUrl = "http://localhost:81/api/auth/confirm/{$user->getConfirmationToken()}";
         
         $emailContent = $this->generateEmailContent($user, $confirmationUrl);
         

@@ -47,55 +47,58 @@ A full-stack web application built with Symfony 5.4 backend and React 18 with Ty
 ## Requirements
 
 To run this project you need:
-- PHP 8.4 or higher
-- Node.js 18 or higher
-- Yarn package manager
-- Composer
+- **Docker**: >= 24 (recommended)
+- **Docker Compose**: >= 1.29
+- **Node.js**: >= 18  
+- **PHP**: >= 7.4 (if running without Docker)
+- **Yarn**: package manager
+- **Composer**: PHP dependency manager
 
 ## Getting Started
 
-### Install Dependencies
+### Docker Setup (Recommended)
+The application is fully configured to run with Docker:
+
 ```bash
-# Install PHP dependencies
+# Install dependencies
 composer install
-
-# Install Node.js dependencies
 yarn install
-```
 
-### Setup Environment
-```bash
-# Copy environment file
+# Setup environment (if not already done)
 cp .env.dist .env
+
+# Build and start with Docker
+docker-compose up -d
+
+# Build frontend assets
+yarn build
 ```
 
-### Setup Database
+**Application is now running at: http://localhost:81**
+
+### Manual Setup (Alternative)
+If you prefer to run without Docker:
+
 ```bash
-# Create database and run migrations
+# Install dependencies
+composer install
+yarn install
+
+# Setup environment
+cp .env.dist .env
+
+# Create the database and run migrations
 php bin/console doctrine:database:create
 php bin/console doctrine:migrations:migrate --no-interaction
-```
 
-### Build Assets
-```bash
-# Build for production
+# Build the frontend
 yarn build
 
-# OR for development with auto-reload
-yarn watch
+# Start server
+php -S localhost:8000 -t public/
 ```
 
-### Start the Server
-```bash
-# Using PHP built-in server (recommended)
-php -S localhost:8081 -t public/
-
-# OR using Docker
-docker-compose up -d
-```
-
-### Access the Application
-Open your browser and go to: http://localhost:8081
+**Access the application at: http://localhost:8000**
 
 ## Demo Account
 
@@ -130,18 +133,18 @@ Or register a new account to test the email confirmation process.
 ## Project Structure
 
 ```
-├── src/                    # Symfony backend
-│   ├── Controller/Api/     # REST API controllers
-│   ├── Entity/             # Database entities
-│   ├── Repository/         # Data access layer
-│   └── Service/           # Business logic
-├── assets/                # React frontend
-│   ├── components/        # Reusable React components
-│   ├── contexts/         # State management
-│   └── pages/            # Page-level components
-├── migrations/           # Database migrations
-├── var/emails/          # Email confirmation files
-└── public/build/       # Compiled frontend assets
+├── src/                    # The Symfony backend - where the magic happens
+│   ├── Controller/Api/     # API controllers that handle requests
+│   ├── Entity/             # Database models (User and Note)
+│   ├── Repository/         # Database queries live here
+│   └── Service/           # Business logic and email handling
+├── assets/                # React frontend - what you actually see
+│   ├── components/        # Reusable UI pieces
+│   ├── contexts/         # App-wide state management
+│   └── pages/            # Main page components
+├── migrations/           # Database structure updates
+├── var/emails/          # Where confirmation emails are saved
+└── public/build/       # Compiled frontend files
 ```
 
 ## Development
